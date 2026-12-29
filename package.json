@@ -1,0 +1,32 @@
+{
+  "name": "ai-dashboard",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.15.1",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "prepare:contracts": "pnpm --filter @ai/contracts build",
+    "dev": "pnpm prepare:contracts && concurrently --kill-others --names contracts,server,web \"pnpm --filter @ai/contracts dev\" \"pnpm --filter @ai/server dev\" \"pnpm --filter @ai/web dev\"",
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm prepare:contracts && pnpm -r run typecheck",
+    "lint": "eslint apps packages eslint.config.js --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm prepare:contracts && pnpm -r run test",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "auth:code": "node --env-file-if-exists=.env apps/server/src/code.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "24.13.3",
+    "concurrently": "^9.2.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "prettier": "3.9.5",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.50.0",
+    "vitest": "^4.1.0"
+  }
+}

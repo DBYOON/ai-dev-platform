@@ -1,0 +1,533 @@
+/* 각 열이 독립적으로 스크롤되어 채팅 입력창과 옆 열의 작업 문맥을 유지합니다. */
+.workspace.desk {
+  /* width: calc(100% - 28px); */
+  min-width: 1000px;
+  /* margin: 14px auto; */
+  height: calc(100dvh - 28px);
+  min-height: 520px;
+  grid-template-columns: clamp(235px, 20vw, 330px) minmax(0, 1fr) clamp(285px, 25vw, 440px);
+  background: var(--surface);
+  /* border-radius: 14px; */
+}
+.desk > nav,
+.deskCenter,
+.deskRight {
+  min-height: 0;
+  min-width: 0;
+}
+.desk > nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  overflow: auto;
+  background: var(--panel);
+}
+.desk > nav > * {
+  flex: none;
+}
+.projectPicker {
+  position: relative;
+}
+.projectPicker > svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--action);
+}
+/* 장식 화살표 위를 눌러도 기본 select가 열리도록 합니다. */
+.projectPicker::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.desk .projectPicker select {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 32px 8px 36px;
+  text-overflow: ellipsis;
+  background-color: var(--raised);
+  color: var(--text);
+}
+.desk .panel {
+  padding: 0;
+  gap: 8px;
+}
+.desk .panel h1 {
+  font-size: 18px;
+}
+.desk .line {
+  flex-wrap: wrap;
+}
+.desk h2 {
+  font-size: 16px;
+}
+.desk button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.sidebarTools {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.sidebarProfile {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  /* 원본 이미지의 바깥 여백을 제외하고 아바타 원만 표시합니다. */
+  background: #1d2025 url('./assets/default-avatar.png') 56% 38% / 120% no-repeat;
+}
+.desk .sidebarTools > button {
+  anchor-name: --sidebar-settings;
+  display: grid;
+  place-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border-color: transparent;
+}
+.desk .sidebarTools > button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+/* 상위 패널이 스크롤되어도 메뉴를 설정 버튼 위에 표시합니다. */
+#sidebar-tools-menu {
+  position: fixed;
+  position-anchor: --sidebar-settings;
+  inset: auto;
+  bottom: anchor(top);
+  right: anchor(right);
+  margin: 0 0 4px;
+  padding: 4px;
+  background: var(--raised);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+}
+#sidebar-tools-menu button {
+  width: 100%;
+  justify-content: flex-start;
+  border: 0;
+}
+.desk .jiraIssues {
+  margin-top: 6px;
+  padding: 10px;
+  border-radius: 9px;
+  box-shadow: none;
+}
+.desk .jiraHeader h3 {
+  font-size: 14px;
+}
+.desk .toolbar {
+  margin: 12px 0 0;
+}
+.desk .filters {
+  gap: 8px;
+  padding: 4px 0 10px;
+}
+.desk .filters input {
+  width: 100%;
+}
+.desk .tabs {
+  gap: 1px;
+  flex-wrap: wrap;
+}
+.desk .tabs button {
+  font-size: 12px;
+  padding: 5px;
+}
+.desk .ticketRow {
+  /* 상세 보기는 첫 줄에만 공간을 쓰고 제목과 기한은 카드 전체 폭을 사용합니다. */
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: 4px;
+  background: var(--panel);
+}
+.desk .ticketRow .ticket {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'key status' 'subject subject' 'priority due' 'deadline deadline';
+  padding: 10px 12px;
+  gap: 5px 8px;
+  border-radius: 7px;
+  min-width: 0;
+}
+.desk .ticket code {
+  grid-area: key;
+}
+.desk .ticket .badge {
+  grid-area: status;
+  margin-inline-end: 31px;
+  justify-self: end;
+  font-size: 11px;
+  padding: 3px 6px;
+}
+.desk .ticket .subject {
+  grid-area: subject;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.desk .ticket small[data-priority] {
+  grid-area: priority;
+}
+.desk .ticket small:last-of-type {
+  grid-area: due;
+}
+.desk .ticketRow .ticketDetailsButton {
+  position: absolute;
+  inset: 5px 5px auto auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+}
+.desk .ticketDetailsButton svg {
+  width: 17px;
+  height: 17px;
+}
+.desk .ticketRow .ticketDetailsButton:is(:hover, :focus-visible) {
+  background: var(--hover);
+  color: var(--text);
+}
+.desk .ticketRow .ticket:focus-visible {
+  outline-offset: -2px;
+}
+.deskSessions {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.deskSessions > button {
+  width: 100%;
+  margin-top: 10px;
+}
+.deskCenter {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  overflow: hidden;
+}
+.deskTabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 9px 12px;
+  min-height: 48px;
+  flex: none;
+  background: var(--panel);
+}
+.deskTabs button {
+  max-width: 240px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deskTabs h2 {
+  margin: 0;
+}
+.deskCenter > .deskChat {
+  flex: 1;
+  min-height: 0;
+}
+.desk .chat {
+  padding: 16px;
+  gap: 10px;
+}
+.desk .chat .composer textarea {
+  flex: 1;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  max-height: 160px;
+}
+.desk .chat .welcome button,
+.desk .approval button {
+  white-space: normal;
+}
+.desk .chat .notice {
+  margin: 0;
+}
+.deskBody,
+.desk .sessionManager {
+  padding: 20px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.desk .sessionStart select,
+.desk .deskRight select {
+  max-width: 100%;
+  min-width: 0;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px;
+}
+.desk .sessionStart label {
+  display: grid;
+  gap: 6px;
+}
+.deskEmpty {
+  margin: auto;
+  padding: 24px;
+  text-align: center;
+}
+.deskRight {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  border-left: 1px solid var(--line);
+  background: var(--panel);
+}
+.deskOutput,
+.deskRight > .overview {
+  overflow: auto;
+  min-width: 0;
+  padding: 14px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.deskOutput {
+  border-bottom: 1px solid var(--line);
+}
+.deskRight .resultTabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.deskRight .resultTabs button {
+  font-size: 12px;
+  padding: 5px 8px;
+}
+.railEmpty {
+  padding: 16px 0;
+  font-size: 13px;
+}
+.sessionGallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.sessionGallery a {
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.sessionGallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: contain;
+  background: var(--inset);
+  border-radius: 6px;
+  margin-bottom: 5px;
+}
+.deskRight .overview section,
+.deskRight .verification {
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.deskRight .calendar {
+  min-width: 0;
+}
+.deskRight .overview h3,
+.deskRight .results h3 {
+  font-size: 14px;
+}
+.deskRight .verification fieldset {
+  padding: 8px;
+  margin: 0;
+  min-width: 0;
+}
+.deskRight .verification button,
+.deskRight .file {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.deskRight .verification input:not([type='checkbox']),
+.deskRight select {
+  max-width: 100%;
+  width: 100%;
+}
+.deskRight .results pre {
+  max-width: 100%;
+}
+.deskTab {
+  display: flex;
+  align-items: stretch;
+  flex: none;
+}
+.deskTab > button:first-child {
+  border-radius: 7px 0 0 7px;
+}
+.deskTab .closeTab {
+  border-left: 0;
+  border-radius: 0 7px 7px 0;
+  padding-inline: 7px;
+}
+.desk .jiraKey::before {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline-end: 0.45em;
+  border-radius: 50%;
+  background: var(--ticket-color);
+}
+/* 두 버튼의 동작은 분리하고, 배경은 버튼 사이 여백까지 한 행으로 그립니다. */
+.desk .ticketRow {
+  border-radius: 7px;
+}
+.desk .ticketRow:hover,
+.desk .ticketRow:focus-within {
+  background: color-mix(in srgb, var(--ticket-color, var(--violet)) 12%, var(--raised));
+}
+.desk .ticketRow:has(.ticket[aria-pressed='true']) {
+  background: var(--selected);
+}
+.desk .ticketRow .ticket {
+  background: transparent;
+}
+.desk .ticketRow:has(.ticket[data-active-session='true']) .ticket {
+  color: inherit;
+}
+/* 작업 탭의 선택 상태는 작업 실행 버튼과 구분합니다. */
+.desk .ticketRow:has(.ticket[data-active-session='true']),
+.desk .deskTab button[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--selected);
+  border-color: var(--ticket-color, var(--violet));
+}
+
+.desk .ticketRow:has(.ticket[data-active-session='true']) {
+  box-shadow: inset 3px 0 var(--ticket-color, var(--violet));
+}
+.desk .ticket[data-active-session='true'] > code,
+.desk .deskTab button[aria-pressed='true'] > code {
+  color: inherit;
+}
+
+/* 참고 화면처럼 면은 중립색으로 두고 구획과 상태에만 강조색을 씁니다. */
+.desk .jiraIssues .primary {
+  background: var(--selected);
+  color: var(--action);
+  border-color: var(--selected-line);
+}
+.desk .jiraIssues .primary:hover {
+  background: var(--selected-hover);
+}
+.desk .ticketDeadline {
+  grid-area: deadline;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  --meter: var(--info);
+}
+.desk .ticketDeadline[data-tone='near'] {
+  --meter: var(--action);
+}
+.desk .ticketDeadline[data-tone='late'] {
+  --meter: var(--danger);
+}
+.desk .ticketDeadline[data-tone='done'] {
+  --meter: var(--success);
+}
+.deadlineTrack {
+  flex: 1;
+  min-width: 15px;
+  height: 3px;
+  background: var(--control-line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.deadlineTrack > div {
+  height: 100%;
+  background: var(--meter);
+}
+.desk .ticketDeadline small {
+  color: var(--meter);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.approvalSheet {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 5;
+  max-width: calc(100vw - 2.5rem);
+  background: var(--raised);
+  color: var(--text);
+  border: 1px solid var(--selected-line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.approvalSheet > button {
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  color: var(--action);
+  background: var(--selected);
+}
+.approvalSheet ul {
+  width: min(26rem, calc(100vw - 3rem));
+  max-height: 45vh;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.approvalSheet li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.approvalSheet li div {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.approvalSheet li button {
+  flex-shrink: 0;
+}
+.approvalSheet small,
+.approvalSheet code {
+  color: var(--muted);
+}

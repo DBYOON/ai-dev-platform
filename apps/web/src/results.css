@@ -1,0 +1,145 @@
+.editor.sessions.resultsView {
+  width: min(900px, 95%);
+  min-height: 50vh;
+}
+.results .resultTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+.results [aria-pressed='true'] {
+  border-color: var(--action);
+  color: var(--action);
+}
+.results h3 {
+  margin: 18px 0 10px;
+  overflow-wrap: anywhere;
+}
+.results .file {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+  width: 100%;
+  text-align: left;
+  margin: 3px 0;
+}
+.results code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.results pre {
+  background: var(--inset);
+  padding: 12px;
+  overflow: auto;
+  max-height: 45vh;
+  white-space: pre;
+}
+.results pre div[data-line='+'] {
+  color: var(--success);
+  background: var(--success-bg);
+}
+.results pre div[data-line='-'] {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+.results ol {
+  list-style: none;
+  padding: 0;
+}
+.results li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.results li small {
+  margin-right: 12px;
+}
+
+.verification fieldset {
+  min-width: 0;
+  display: grid;
+  gap: 0.7rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+.verification label {
+  display: grid;
+  gap: 0.25rem;
+}
+.verification input,
+.verification select {
+  min-width: 0;
+}
+.verification-step {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.verification article {
+  border-top: 1px solid var(--control-line);
+  margin-top: 1rem;
+  padding: 1rem 0;
+}
+.verification li {
+  display: list-item;
+  overflow-wrap: anywhere;
+}
+.verification details {
+  margin: 1rem 0;
+}
+.verification pre {
+  white-space: pre-wrap;
+}
+.verification .projectTestChoice {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.625rem;
+  padding-block: 0.375rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.verification .projectTestChoice input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0.2em 0 0;
+  padding: 0;
+}
+.projectTestChoice > span {
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.projectTestChoice small {
+  margin-top: 0.2rem;
+}
+.projectTestChoice small,
+.testSource {
+  display: block;
+  color: var(--muted);
+}
+.testOutcome {
+  min-width: 0;
+  padding: 0.625rem 0.75rem;
+  background: var(--inset);
+  border-radius: 8px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.testOutcome + .testOutcome {
+  margin-top: 0.5rem;
+}
+.testOutcome strong {
+  word-break: keep-all;
+}
+.testOutcome .testSource {
+  margin-top: 0.25rem;
+}
+.verification figure {
+  margin: 0.5rem 0;
+}
+.verification figure img {
+  max-width: 100%;
+}

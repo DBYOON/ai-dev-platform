@@ -1,0 +1,150 @@
+.workspace .ticketRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.workspace .ticketRow .ticket {
+  border: 0;
+}
+.workspace .sessionLink {
+  gap: 6px;
+  color: var(--action);
+  font-size: 13px;
+  background: var(--selected);
+  padding: 8px 11px;
+  border-color: var(--selected-line);
+}
+.workspace .sessionLink:hover {
+  background: var(--selected-hover);
+}
+.sessionLink svg {
+  width: 15px;
+  height: 15px;
+}
+.editor.sessions {
+  width: min(660px, 94%);
+  padding: clamp(16px, 4vw, 30px);
+  overflow-wrap: anywhere;
+}
+.sessionTitle {
+  font-size: 16px;
+  margin: 12px 0 5px;
+}
+.sessionTitle code {
+  margin-right: 6px;
+  color: var(--action);
+}
+.sessionStart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+.sessions .sessionStart select {
+  margin-bottom: 0;
+  height: 44px;
+}
+.sessions .sessionStart button {
+  height: 44px;
+}
+.sessionStart + small {
+  display: block;
+  margin-top: 12px;
+}
+.sessions h3 {
+  font-size: 16px;
+  margin: 0;
+}
+.sessions .sessionListHeading {
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.sessions button {
+  justify-content: center;
+}
+.sessionListHeading button,
+.sessionButtons button {
+  font-size: 13px;
+  padding: 7px 11px;
+}
+.sessions article,
+.sessionEmpty {
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 18px;
+  border: 1px solid var(--line);
+  margin-top: 12px;
+  font-size: 14px;
+}
+.sessionEmpty {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+}
+.sessions article b {
+  color: var(--muted);
+  margin: 0;
+}
+.sessions [data-state='ACTIVE'] {
+  color: var(--success);
+}
+.sessions [data-state='ERROR'] {
+  color: var(--danger);
+}
+.sessions dl {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sessions dt {
+  color: var(--muted);
+}
+.sessions dd {
+  margin: 0;
+}
+.sessions dd code,
+.confirmation code {
+  color: var(--text);
+  user-select: all;
+}
+.sessionButtons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.confirmation {
+  margin: 25px 0 0;
+}
+.confirmation code {
+  display: block;
+  margin: 10px 0;
+}
+@media (max-width: 600px) {
+  .workspace .sessionLink {
+    padding: 9px 7px;
+  }
+  .workspace .ticketRow {
+    gap: 4px;
+  }
+  .workspace .sessionLink svg {
+    display: none;
+  }
+  .sessionStart {
+    grid-template-columns: 1fr;
+  }
+  .sessions article {
+    padding: 12px;
+  }
+  .sessions article .line {
+    flex-wrap: wrap;
+  }
+  .sessionButtons button {
+    padding: 8px;
+  }
+}
