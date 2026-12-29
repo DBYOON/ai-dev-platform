@@ -1,0 +1,438 @@
+.workspace {
+  /* width: min(92%, 1350px); */
+  width: 100%;
+  /* margin: 20px auto; */
+  min-height: 68vh;
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  background: var(--surface);
+  /* border: 1px solid var(--line); */
+  /* border-radius: 18px; */
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.workspace nav {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.line,
+.filters,
+.tabs,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.line,
+.filters {
+  justify-content: space-between;
+}
+.workspace h2,
+.editor h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.workspace h1 {
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+.workspace button,
+.editor button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.workspace .plus,
+.editor .line button {
+  font-size: 21px;
+  padding: 2px 7px;
+  background: none;
+}
+.workspace small,
+.editor small,
+.workspace p,
+.editor p,
+.blank {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.tabs button {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  justify-content: center;
+}
+.workspace [aria-pressed='true'] {
+  color: var(--action);
+  background: var(--selected);
+}
+.panel {
+  padding: clamp(20px, 3vw, 46px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 0;
+  word-break: keep-all;
+}
+.empty .art {
+  width: 225px;
+  height: auto;
+  margin-bottom: 26px;
+  max-width: 100%;
+}
+.empty p {
+  margin: 12px 0 28px;
+  font-size: 15px;
+}
+.workspace .primary,
+.editor .primary {
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 700;
+  border-color: transparent;
+}
+.workspace .primary:hover,
+.editor .primary:hover {
+  background: var(--action-hover);
+}
+.toolbar {
+  margin-top: 42px;
+}
+.filters {
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0 14px;
+  flex-wrap: wrap;
+}
+.tabs {
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.tabs button {
+  padding: 8px 11px;
+}
+.workspace select,
+.workspace textarea,
+.workspace input,
+.editor input,
+.editor textarea,
+.editor select {
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  background: var(--inset);
+  font: inherit;
+  color: var(--text);
+  padding: 10px 12px;
+  min-width: 0;
+}
+.workspace input {
+  font-size: 14px;
+  max-width: 100%;
+}
+.workspace :focus-visible,
+.editor :focus-visible {
+  outline: 2px solid var(--action);
+}
+.workspace .ticket {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) 55px 100px max-content;
+  white-space: normal;
+  text-align: left;
+  padding: 19px 6px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.workspace .ticket:hover {
+  background: var(--hover);
+}
+.subject {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+/* 상태명 길이만큼 공간을 확보하고, 긴 제목은 남은 폭에서 줄바꿈합니다. */
+.ticket .badge,
+.jiraIssues .badge {
+  white-space: nowrap;
+  padding-inline: 9px;
+}
+.jiraIssues {
+  padding: clamp(12px, 2vw, 22px);
+  container-type: inline-size;
+}
+.jiraHeader,
+.jiraControls,
+.jiraSummary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.jiraHeader {
+  justify-content: space-between;
+  gap: 12px;
+}
+.jiraHeader h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.jiraIssues ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.jiraIssues li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) max-content auto;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.jiraIssues li:first-child {
+  margin-top: 14px;
+}
+.jiraIssues li:last-child {
+  padding-bottom: 0;
+}
+.jiraSummary {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.jiraSummary code {
+  color: var(--muted);
+}
+.jiraIssues li button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 16em;
+}
+@container (max-width: 540px) {
+  .jiraIssues li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .jiraIssues li button {
+    grid-column: 1/-1;
+    justify-self: start;
+    max-width: 100%;
+  }
+}
+.badge {
+  border-radius: 7px;
+  background: var(--raised);
+  color: var(--muted);
+  text-align: center;
+  padding: 5px;
+  font-size: 13px;
+}
+.IN_PROGRESS {
+  color: var(--info);
+  background: var(--info-bg);
+}
+.REVIEW {
+  color: var(--violet);
+  background: var(--violet-bg);
+}
+.DONE {
+  color: var(--success);
+  background: var(--success-bg);
+}
+.workspace [data-priority='HIGH'],
+.editor .danger,
+.editor [role='alert'],
+.workspace [role='alert'] {
+  color: var(--danger);
+}
+.blank {
+  padding: 70px 8px;
+  text-align: center;
+}
+.editor {
+  width: min(540px, 94%);
+  max-height: 90dvh;
+  background: var(--raised);
+  border: 1px solid var(--control-line);
+  color: var(--text);
+  border-radius: 16px;
+  padding: 26px;
+}
+.editor::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(4px);
+}
+.editor label {
+  display: block;
+  font-size: 14px;
+  margin-top: 20px;
+  min-width: 0;
+}
+.editor input,
+.editor textarea,
+.editor select {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  font-size: 15px;
+}
+.editor textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.6fr;
+  gap: 10px;
+}
+.editor summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--action);
+  padding: 8px 0;
+}
+.editor pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.actions {
+  flex-wrap: wrap;
+  margin-top: 24px;
+  justify-content: flex-end;
+}
+.actions .danger:first-child {
+  margin-right: auto;
+}
+@media (max-width: 800px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace nav {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 16px;
+  }
+  .workspace .ticket {
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    gap: 6px;
+  }
+  .ticket .badge {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .ticket small {
+    grid-row: 2;
+  }
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fields label:last-child {
+    grid-column: 1/-1;
+  }
+  .workspace .tabs button {
+    padding: 8px;
+  }
+  .workspace input {
+    width: 100%;
+  }
+  .workspace h1 {
+    font-size: 20px;
+  }
+  .editor {
+    padding: 18px;
+  }
+}
+
+/* 좁은 화면에서는 제목에 한 줄 전체를 주고 식별자와 상태를 위에 배치합니다. */
+@media (max-width: 540px) {
+  .workspace .ticket {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'key status' 'subject subject' 'priority due';
+  }
+  .ticket code {
+    grid-area: key;
+  }
+  .ticket .badge {
+    grid-area: status;
+    justify-self: end;
+  }
+  .ticket .subject {
+    grid-area: subject;
+  }
+  .ticket small[data-priority] {
+    grid-area: priority;
+  }
+  .ticket small:last-of-type {
+    grid-area: due;
+  }
+}
+.ticketView dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ticketView dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.ticketView dd {
+  margin: 4px 0 0;
+}
+.ticketView h3,
+.ticketView dd {
+  overflow-wrap: anywhere;
+}
+.ticketView pre {
+  font: inherit;
+  line-height: 1.6;
+}
+.ticketView .jiraDescription {
+  overflow: auto;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.ticketView .jiraDescription p {
+  margin: 0;
+  color: inherit;
+  white-space: pre-wrap;
+}
+.jiraDescription ul,
+.jiraDescription ol {
+  padding-inline-start: 1.6em;
+  margin: 0;
+}
+.jiraDescription > :is(ul, ol, p) + :is(ul, ol, p) {
+  margin-top: 0.55em;
+}
+.jiraDescription ul {
+  list-style-type: disc;
+}
+.jiraDescription li ul {
+  list-style-type: circle;
+}
+.jiraDescription li li ul {
+  list-style-type: square;
+}
+.jiraDescription .nestedOnly {
+  list-style: none;
+  counter-increment: list-item 0;
+}
+.jiraDescription em {
+  display: inline;
+  width: auto;
+  height: auto;
+  background: none;
+}

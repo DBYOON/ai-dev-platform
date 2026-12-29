@@ -1,0 +1,326 @@
+/* 화면과 대화상자가 같은 표면색과 상태색을 공유합니다. */
+:root {
+  color-scheme: light;
+  --canvas: #f4f6f9;
+  --surface: #ffffff;
+  --panel: #ffffff;
+  --raised: #ffffff;
+  --hover: #f0f4fa;
+  --inset: #f5f7fa;
+  --text: #191f28;
+  --muted: #566373;
+  --line: #e0e5ec;
+  --control-line: #c2cdda;
+  --action: #2865db;
+  --action-hover: #194fb9;
+  --on-action: #ffffff;
+  --selected: #eaf2ff;
+  --selected-line: #9ebaee;
+  --selected-hover: #dceaff;
+  --success: #117447;
+  --success-bg: #e5f6ed;
+  --info: #116b80;
+  --info-bg: #e6f4f8;
+  --violet: #6745ad;
+  --violet-bg: #f1ebfb;
+  --danger: #b4324c;
+  --danger-bg: #fcecf0;
+  --shadow: 0 6px 24px rgb(32 54 86 / 6%);
+  --backdrop: rgb(24 39 63 / 34%);
+  accent-color: var(--action);
+}
+/* 패널·대화상자·기본 폼 컨트롤이 같은 테마를 상속합니다. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #171717;
+  --surface: #181818;
+  --panel: #1e1e1e;
+  --raised: #282828;
+  --hover: #323232;
+  --inset: #151515;
+  --text: #f1f1f1;
+  --muted: #b9b9b9;
+  --line: #3a3a3a;
+  --control-line: #616161;
+  --action: #8bb7ff;
+  --action-hover: #afceff;
+  --on-action: #131920;
+  --selected: #303030;
+  --selected-line: #656565;
+  --selected-hover: #393939;
+  --success: #78dba7;
+  --success-bg: #19382d;
+  --info: #82d3e8;
+  --info-bg: #193640;
+  --violet: #c6adfa;
+  --violet-bg: #342b48;
+  --danger: #ffa3b3;
+  --danger-bg: #452832;
+  --shadow: 0 6px 24px rgb(0 0 0 / 24%);
+  --backdrop: rgb(0 0 0 / 70%);
+}
+.projectControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+button.themeToggle {
+  display: inline-flex;
+  width: auto;
+  align-items: center;
+  gap: 6px;
+  background: var(--raised);
+}
+button.themeToggle:hover {
+  background: var(--hover);
+}
+.login > .themeToggle {
+  display: flex;
+  margin-left: auto;
+  padding: 8px 12px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font:
+    16px system-ui,
+    sans-serif;
+  --accent: var(--action);
+}
+.heading,
+footer,
+button,
+footer div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+svg {
+  width: 27px;
+  height: 27px;
+}
+.diagram span,
+.login span {
+  color: var(--action);
+}
+code {
+  font:
+    13px ui-monospace,
+    monospace;
+  color: var(--muted);
+}
+main {
+  width: min(820px, 92%);
+  margin: clamp(55px, 17vh, 190px) auto;
+}
+.error {
+  --accent: var(--danger);
+}
+.loading {
+  --accent: var(--muted);
+}
+h1 {
+  font-size: clamp(21px, 4vw, 30px);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+button {
+  background: var(--raised);
+  border: 1px solid var(--control-line);
+  border-radius: 9px;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--hover);
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+button svg {
+  width: 17px;
+  height: 17px;
+}
+section {
+  margin-top: 25px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.diagram {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  text-align: center;
+  padding: 60px 8%;
+}
+.diagram span,
+.login span,
+.diagram i {
+  display: grid;
+  place-items: center;
+  margin: auto;
+}
+.diagram span,
+.login span {
+  width: 64px;
+  height: 64px;
+  background: var(--selected);
+  border: 1px solid var(--selected-line);
+  border-radius: 17px;
+}
+.diagram div:last-child span {
+  background: var(--info-bg);
+  border-color: var(--info-bg);
+  color: var(--info);
+}
+.diagram b {
+  display: block;
+  margin: 16px auto 6px;
+}
+i {
+  width: 100%;
+  margin-top: 16px;
+  background: linear-gradient(var(--accent), var(--accent)) center/100% 1px no-repeat;
+}
+i svg {
+  background: var(--accent);
+  border-radius: 50%;
+  color: var(--on-action);
+  width: 32px;
+  height: 32px;
+  box-shadow: 0 0 0 8px var(--panel);
+}
+footer {
+  padding: 20px 26px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--accent);
+}
+em {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (max-width: 600px) {
+  .diagram {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 28px 0;
+  }
+  i {
+    margin: auto;
+    background-size: 1px 100%;
+    height: 62px;
+  }
+  footer {
+    flex-direction: column;
+    padding: 16px;
+  }
+  button {
+    padding: 9px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .diagram b {
+    margin: 9px auto 3px;
+  }
+}
+.login {
+  max-width: 438px;
+  margin: clamp(24px, 9vh, 105px) auto;
+}
+.login section {
+  padding: clamp(22px, 5vw, 38px);
+  text-align: center;
+}
+.login span {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+.login h1 {
+  font-size: 26px;
+}
+.login p,
+.login aside,
+.account small {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.login form {
+  text-align: left;
+  margin: 26px 0;
+}
+.login label {
+  font-weight: 600;
+  font-size: 14px;
+}
+.login input,
+.login button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  font: inherit;
+}
+.login input {
+  background: var(--inset);
+  border: 1px solid var(--control-line);
+  color: var(--text);
+  margin: 9px 0 14px;
+}
+.login input:focus {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.login button {
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 700;
+}
+.login button:hover {
+  background: var(--action-hover);
+}
+.login aside {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  font-size: 13px;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+.login code {
+  color: var(--action);
+}
+.login [role='status'],
+p[role='alert'] {
+  color: var(--danger);
+  text-align: center;
+}
+.account {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin: 16px 5vw;
+}

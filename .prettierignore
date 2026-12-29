@@ -1,0 +1,7 @@
+AI-Dev-Platform.*
+poc/
+**/dist/
+pnpm-lock.yaml
+coverage/
+
+data/

@@ -1,0 +1,89 @@
+.overview {
+  padding: clamp(12px, 2vw, 22px);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.calendar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.workspace .overview button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.overview .line {
+  flex-wrap: wrap;
+}
+.calendar-scroll {
+  overflow-x: auto;
+}
+@container (max-width: 560px) {
+  /* 날짜와 일정이 글자 단위로 쪼개지지 않도록 달력만 가로로 스크롤합니다. */
+  .calendar {
+    min-width: 35rem;
+  }
+}
+.overview section {
+  margin-block: 1.3rem;
+  padding: 1rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0.8rem;
+}
+.overview h3 {
+  margin-top: 0;
+}
+.overview form,
+.capture-controls {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.calendar span {
+  display: block;
+}
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0.8rem 0;
+}
+.calendar-week {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-content: start;
+  gap: 3px 0;
+  min-height: 30px;
+  padding-block: 3px;
+  border-top: 1px solid var(--line);
+}
+.calendar-week small {
+  padding-inline: 3px;
+}
+.calendar-range {
+  height: 5px;
+  margin-inline: 1px;
+  border-radius: 3px;
+  background: var(--ticket-color);
+}
+.calendar [data-today='true'] {
+  outline: 1px solid var(--action);
+}
+.capture-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.75rem;
+}
+.capture-gallery img {
+  max-width: 100%;
+  max-height: 20rem;
+  object-fit: contain;
+}
+.capture-gallery figure {
+  margin: 0.5rem 0;
+}
+.capture-gallery figcaption {
+  font-size: 0.8rem;
+}

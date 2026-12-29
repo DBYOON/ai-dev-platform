@@ -1,0 +1,20 @@
+{
+  "name": "codex-app-server-poc",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "node src/index.ts check",
+    "live": "node src/index.ts live",
+    "test": "node --test tests/*.test.ts",
+    "interrupt": "node src/index.ts interrupt",
+    "deny": "node src/index.ts deny",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "typescript": "5.9.3"
+  }
+}
