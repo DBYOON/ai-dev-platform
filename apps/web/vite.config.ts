@@ -15,6 +15,7 @@ export default defineConfig(({ mode, command, isPreview }) => {
     mode === 'development' &&
     loadEnv(mode, root, 'LOCAL_TEST_AUTO_LOGIN').LOCAL_TEST_AUTO_LOGIN === '1';
   return {
+    resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
     define: { 'import.meta.env.LOCAL_TEST_AUTO_LOGIN': JSON.stringify(autoLogin) },
     plugins: [
       react(),
